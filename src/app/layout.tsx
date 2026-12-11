@@ -4,6 +4,7 @@ import "./globals.css";
 import { UserProvider } from "@/context/UserContext";
 import Navbar from "@/components/Navbar";
 import TopUpModal from "@/components/TopUpModal";
+import Footer from "@/components/Footer";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -46,6 +47,7 @@ export default function RootLayout({
         <UserProvider>
           <Navbar />
           <main className="flex-1">{children}</main>
+          <Footer />
           <TopUpModal />
         </UserProvider>
       </body>
