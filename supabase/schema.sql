@@ -89,6 +89,27 @@ end;
 $$;
 
 -- ----------------------------
+-- newsletter_subscribers 表：邮箱订阅（营销通知）
+-- ----------------------------
+create table if not exists public.newsletter_subscribers (
+  id uuid primary key default gen_random_uuid(),
+  email text not null unique,
+  status text not null default 'active',
+  source text,
+  created_at timestamptz not null default now()
+);
+
+alter table public.newsletter_subscribers enable row level security;
+
+-- 邮箱订阅表对 anon key 开放 insert（用于首页 Lead Magnet）
+-- 不开放 select/update/delete，避免隐私泄露
+drop policy if exists "newsletter_insert_anon" on public.newsletter_subscribers;
+create policy "newsletter_insert_anon"
+  on public.newsletter_subscribers
+  for insert
+  with check (true);
+
+-- ----------------------------
 -- （可选）为已存在的用户补建 profile
 -- ----------------------------
 -- insert into public.profiles (id, email, credits)

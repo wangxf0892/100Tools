@@ -1,70 +1,64 @@
-import { Sparkles, Rocket, Coins, Shield } from "lucide-react";
+import { Sparkles, Zap } from "lucide-react";
+import ToolsSection from "@/components/ToolsSection";
+import NewsletterCTA from "@/components/NewsletterCTA";
 
 export default function Home() {
   return (
-    <div className="flex flex-col items-center justify-center px-4 py-24 sm:py-32">
-      <div className="max-w-3xl text-center">
-        {/* Hero */}
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-100 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-900 text-indigo-700 dark:text-indigo-400 text-xs font-medium mb-6">
-          <Sparkles size={12} />
-          Launching 100+ AI Tools — One Pass
-        </div>
+    <>
+      {/* ===== Hero Section ===== */}
+      <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 sm:pt-28 pb-12 sm:pb-16">
+        <div className="text-center max-w-4xl mx-auto">
+          {/* Announcement pill */}
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-100 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-900 text-indigo-700 dark:text-indigo-400 text-xs font-medium mb-6">
+            <Sparkles size={12} />
+            Built for Creators & Gamers — 100+ tools coming soon
+          </div>
 
-        <h1 className="text-4xl sm:text-6xl font-bold tracking-tight text-zinc-900 dark:text-white mb-6">
-          Wang&apos;s{" "}
-          <span className="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">
-            AI Toolbox
-          </span>
-        </h1>
-        <p className="text-lg sm:text-xl text-zinc-600 dark:text-zinc-400 leading-relaxed mb-10">
-          出海垂直工具箱：文案改写 · SEO 优化 · 图片生成 · 数据分析 — 一个积分体系解锁全部。
-        </p>
+          {/* H1 */}
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-zinc-900 dark:text-white mb-5 leading-[1.05]">
+            Instant{" "}
+            <span className="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">
+              AI Micro-tools
+            </span>
+            <br />
+            for Creators & Gamers
+          </h1>
 
-        {/* Feature grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-10">
-          <FeatureCard
-            icon={<Rocket size={20} />}
-            title="Fast & Light"
-            desc="Next.js 14 + Edge Runtime，全球毫秒级响应"
-          />
-          <FeatureCard
-            icon={<Coins size={20} />}
-            title="Credits System"
-            desc="$4.99 买 100 credits，用完再充，永不过期"
-          />
-          <FeatureCard
-            icon={<Shield size={20} />}
-            title="Secure by Default"
-            desc="Supabase Auth + RLS，数据只属于你自己"
-          />
-        </div>
+          {/* Subtitle */}
+          <p className="text-lg sm:text-xl text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-2xl mx-auto mb-8">
+            每个工具都轻量、专注、开箱即用。
+            <span className="inline-flex items-center gap-1.5 font-medium text-indigo-600 dark:text-indigo-400 mx-1">
+              <Zap size={14} />
+              Try free with 5 starter credits
+            </span>
+            — no credit card required.
+          </p>
 
-        <div className="mt-12 text-sm text-zinc-400 dark:text-zinc-500">
-          正在开发中 — 第一阶段：核心底层系统已就绪
+          {/* CTA row */}
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <a
+              href="#tools"
+              className="px-6 py-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-100 text-white dark:text-zinc-900 font-medium transition-colors"
+            >
+              Browse All Tools
+            </a>
+            <a
+              href="#newsletter"
+              className="px-6 py-3 rounded-xl border border-zinc-300 dark:border-zinc-700 hover:bg-zinc-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 font-medium transition-colors"
+            >
+              Get Early Access
+            </a>
+          </div>
         </div>
+      </section>
+
+      {/* ===== Tools Grid ===== */}
+      <ToolsSection />
+
+      {/* ===== Newsletter CTA ===== */}
+      <div id="newsletter">
+        <NewsletterCTA />
       </div>
-    </div>
-  );
-}
-
-function FeatureCard({
-  icon,
-  title,
-  desc,
-}: {
-  icon: React.ReactNode;
-  title: string;
-  desc: string;
-}) {
-  return (
-    <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 text-left">
-      <div className="flex items-center gap-3 mb-2">
-        <div className="p-1.5 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300">
-          {icon}
-        </div>
-        <h3 className="font-semibold text-zinc-900 dark:text-white">{title}</h3>
-      </div>
-      <p className="text-sm text-zinc-500 dark:text-zinc-400">{desc}</p>
-    </div>
+    </>
   );
 }
